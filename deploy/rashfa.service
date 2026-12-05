@@ -1,0 +1,21 @@
+[Unit]
+Description=Rashfa
+After=network.target
+
+[Service]
+User=rashfa
+WorkingDirectory=/opt/rashfa
+EnvironmentFile=/etc/rashfa.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/rashfa
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryDenyWriteExecute=false
+
+[Install]
+WantedBy=multi-user.target

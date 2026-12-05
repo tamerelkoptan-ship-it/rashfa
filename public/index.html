@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رشفة</title>
+<meta name="description" content="لخّص أي رابط أو نص بالذكاء الاصطناعي واحصل على نقاط رئيسية في ثوانٍ.">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">رشفة</a>
+    <nav class="links" aria-label="الأقسام">
+      <a href="#features">المميزات</a>
+      <a href="#app">جرّب الآن</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <div class="auth-box">
+      <span id="who" class="who" hidden></span>
+      <button id="open-auth" class="btn ghost" type="button">تسجيل الدخول</button>
+      <button id="logout" class="btn ghost" type="button" hidden>خروج</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="pill">بياناتك مشفرة ومحفوظة لك وحدك</p>
+    <h1>ارتشف المهم فقط.</h1>
+    <p class="lead">الصق رابط مقال أو فيديو يوتيوب له ترجمة نصية، أو الصق نصاً مباشرة، وخذ ملخصاً ونقاطاً رئيسية في ثوانٍ.</p>
+    <a class="btn primary big" href="#app">ابدأ التلخيص</a>
+  </section>
+
+  <section id="app" class="wrap app">
+    <div class="panel">
+      <div id="gate" class="gate" hidden>
+        <p>سجّل الدخول لتبدأ التلخيص وحفظ نتائجك.</p>
+        <button id="gate-btn" class="btn primary" type="button">تسجيل الدخول أو إنشاء حساب</button>
+      </div>
+
+      <form id="sum-form" class="form" novalidate hidden>
+        <div class="tabs" role="tablist" aria-label="نوع المدخل">
+          <button id="tab-url" class="tab on" type="button" role="tab" aria-selected="true">رابط</button>
+          <button id="tab-text" class="tab" type="button" role="tab" aria-selected="false">نص</button>
+        </div>
+        <label id="lbl-url" class="field" for="in-url">
+          <span>رابط مقال أو فيديو يوتيوب (https)</span>
+          <input id="in-url" name="url" type="url" dir="ltr" maxlength="2000" placeholder="https://" autocomplete="off">
+        </label>
+        <label id="lbl-text" class="field" for="in-text" hidden>
+          <span>النص (100 حرف على الأقل)</span>
+          <textarea id="in-text" name="text" rows="7" maxlength="100000"></textarea>
+        </label>
+        <div class="row">
+          <button id="go" class="btn primary" type="submit">لخّص</button>
+          <span id="quota" class="muted"></span>
+        </div>
+        <p id="sum-msg" class="msg" role="status"></p>
+      </form>
+
+      <article id="result" class="result" hidden>
+        <h2 id="r-title"></h2>
+        <h3>الملخص</h3>
+        <p id="r-summary"></p>
+        <h3>النقاط الرئيسية</h3>
+        <ul id="r-points"></ul>
+        <details>
+          <summary>مقتطف من النص المستخرج</summary>
+          <p id="r-text" class="excerpt"></p>
+        </details>
+      </article>
+    </div>
+
+    <aside class="panel">
+      <h2>ملخصاتي</h2>
+      <ul id="history" class="history"></ul>
+      <p id="history-empty" class="muted">لا توجد ملخصات بعد.</p>
+    </aside>
+  </section>
+
+  <section id="features" class="wrap features">
+    <h2>ما الذي تفعله رشفة</h2>
+    <div class="grid">
+      <div class="card"><h3>من رابط إلى ملخص</h3><p>مقالات الويب وفيديوهات يوتيوب التي تملك ترجمة نصية.</p></div>
+      <div class="card"><h3>تشفير كامل</h3><p>كل ما نخزنه مشفر بـ AES-256-GCM، وملخصاتك بمفتاح خاص بكل مستخدم.</p></div>
+      <div class="card"><h3>خصوصيتك أولاً</h3><p>لا تتبع ولا إعلانات، ويمكنك حذف حسابك وبياناتك في أي وقت.</p></div>
+    </div>
+    <p class="muted note">الموجز اليومي، وتفريغ الصوت والفيديو، ورفع ملفات PDF، ومساحة المعرفة: قيد التطوير.</p>
+  </section>
+
+  <section id="pricing" class="wrap pricing">
+    <h2>الأسعار</h2>
+    <p class="muted">النسخة الحالية مجانية بحد يومي من الملخصات لكل حساب.</p>
+  </section>
+
+  <section id="faq" class="wrap faq">
+    <h2>الأسئلة الشائعة</h2>
+    <details><summary>أين تُخزن بياناتي؟</summary><p>في ملف قاعدة بيانات مشفر على خادم الموقع. العناوين والملخصات مشفرة أيضاً بمفتاح مشتق لكل مستخدم.</p></details>
+    <details><summary>هل تُرسل نصوصي إلى جهة خارجية؟</summary><p>إذا فعّل مشغّل الموقع التلخيص بالذكاء الاصطناعي، يُرسل النص المراد تلخيصه فقط إلى خدمة Anthropic لإنتاج الملخص، ولا يُرسل بريدك أو كلمة مرورك.</p></details>
+    <details><summary>لماذا فشل رابط يوتيوب؟</summary><p>يعمل فقط مع الفيديوهات التي تملك ترجمة نصية متاحة.</p></details>
+    <details><summary>كيف أحذف حسابي؟</summary><p>من نافذة الحساب بعد تسجيل الدخول. يُحذف حسابك وكل ملخصاتك نهائياً.</p></details>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">© 2026 رشفة</div></footer>
+
+<dialog id="auth" class="dialog" aria-labelledby="auth-title">
+  <form id="auth-form" class="form" novalidate>
+    <h2 id="auth-title">تسجيل الدخول</h2>
+    <label class="field" for="a-email"><span>البريد الإلكتروني</span>
+      <input id="a-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required></label>
+    <label class="field" for="a-pass"><span>كلمة المرور (10 أحرف على الأقل)</span>
+      <input id="a-pass" name="password" type="password" dir="ltr" autocomplete="current-password" minlength="10" maxlength="200" required></label>
+    <p id="auth-msg" class="msg" role="alert"></p>
+    <div class="row">
+      <button id="auth-go" class="btn primary" type="submit">دخول</button>
+      <button id="auth-switch" class="btn ghost" type="button">إنشاء حساب جديد</button>
+      <button id="auth-close" class="btn ghost" type="button">إغلاق</button>
+    </div>
+    <hr>
+    <button id="del-account" class="btn danger" type="button" hidden>حذف حسابي نهائياً</button>
+  </form>
+</dialog>
+
+</body>
+</html>

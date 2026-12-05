@@ -1,0 +1,7 @@
+your-domain.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+	request_body {
+		max_size 300KB
+	}
+}
