@@ -1,0 +1,14 @@
+{
+  "name": "rashfa",
+  "version": "1.0.0",
+  "description": "رشفة: تلخيص وتفريغ بالذكاء الاصطناعي مع تشفير البيانات المخزنة",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "keygen": "node scripts/keygen.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.data/
+*.enc
+*.key
+*.pem
+*.log
+.DS_Store
