@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: rashfa
+    runtime: node
+    plan: starter            # القرص الدائم لا يتوفر في الخطة المجانية
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATA_DIR
+        value: /var/data
+      - key: DATA_KEY
+        generateValue: true  # مفتاح التشفير. انسخه واحفظه في مكان آمن بعد النشر
+      - key: ALLOW_REGISTRATION
+        value: "1"           # اجعله 0 بعد إنشاء حسابك
+      - key: ANTHROPIC_API_KEY
+        sync: false          # اختياري
+    disk:
+      name: rashfa-data
+      mountPath: /var/data
+      sizeGB: 1
